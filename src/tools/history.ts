@@ -5,7 +5,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import type TonalClient from '@dlwiest/ts-tonal-client';
-import type { MCPResponse, MCPToolDefinition } from '../types/index.js';
+import type { JsonSchemaProperty, MCPResponse, MCPToolDefinition } from '../types/index.js';
 import { TonalMCPError, handleToolError } from '../utils/error-handler.js';
 
 // table -> the column that from/to filter on (null: the table has no date)
@@ -129,7 +129,7 @@ const queryHistoryTool: MCPToolDefinition = {
   inputSchema: {
     type: 'object',
     properties: {
-      table: { type: 'string', enum: Object.keys(TABLES), description: 'Which table to read.' },
+      table: { type: 'string', enum: Object.keys(TABLES), description: 'Which table to read.' } as JsonSchemaProperty,
       from: { type: 'string', description: 'Earliest date to include, YYYY-MM-DD. For movement_progress use an ISO week such as 2026-W05.' },
       to: { type: 'string', description: 'Latest date to include, in the same format as from.' },
       search: { type: 'string', description: 'Case-insensitive text that must appear somewhere in the row, for example a movement or workout name.' },
